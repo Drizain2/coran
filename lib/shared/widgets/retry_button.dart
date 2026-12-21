@@ -6,9 +6,7 @@ class RetryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-    child: FilledButton(
-      onPressed: onPressed,
-      child: const Text('Connexion requise. Réessayer'),
-    ),
-  );
+      child: FilledButton(
+          onPressed: onPressed,
+          child: const Text('Connexion requise. Réessayer')));
 }

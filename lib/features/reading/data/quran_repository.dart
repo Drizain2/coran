@@ -6,14 +6,19 @@ class QuranRepository {
   Future<List> chapters() async =>
       (await getJson('$api/chapters?language=fr', 'chapters.json'))['chapters'];
 
+  // Les 30 juz, avec pour chacun les sourates et versets concernés
+  Future<List> juzs() async =>
+      (await getJson('$api/juzs', 'juzs.json'))['juzs'];
+
   Future<List> verses(int chapterId) async {
     final all = [];
     int? page = 1;
     while (page != null) {
       final j = await getJson(
-          '$api/verses/by_chapter/$chapterId?words=true&audio=7'
-              '&fields=text_uthmani_tajweed&per_page=50&page=$page',
-          's${chapterId}_$page.json');
+        '$api/verses/by_chapter/$chapterId?words=true&audio=7'
+            '&fields=text_uthmani_tajweed&per_page=50&page=$page',
+        's${chapterId}_$page.json',
+      );
       all.addAll(j['verses']);
       page = j['pagination']['next_page'];
     }
@@ -22,7 +27,9 @@ class QuranRepository {
 
   // onProgress renvoie false pour arrêter (ex. écran quitté)
   Future<void> downloadSurah(
-      List verses, bool Function(int done, int total) onProgress) async {
+    List verses,
+    bool Function(int done, int total) onProgress,
+  ) async {
     final audio = AudioService.instance;
     for (var i = 0; i < verses.length; i++) {
       if (!onProgress(i + 1, verses.length)) return;

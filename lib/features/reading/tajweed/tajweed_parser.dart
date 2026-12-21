@@ -5,7 +5,7 @@ import 'rules.dart';
 List<List<TextSpan>> parseTajweed(String html) {
   final words = <List<TextSpan>>[[]];
   final clean = html.replaceAll(RegExp(r'<span class=.?end.*?</span>'), '');
-  final tag = RegExp(r'<(\w+) class=.?(\w+).?>(.*?)</\1>|([^<]+)');
+  final tag = RegExp(r'<(\w+) class="?(\w+)"?>(.*?)</\1>|([^<]+)');
   for (final m in tag.allMatches(clean)) {
     final color = rules[m[2]]?.$1;
     final parts = (m[3] ?? m[4]!).split(' ');

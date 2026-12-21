@@ -7,7 +7,8 @@ import 'word_text.dart';
 
 class VerseTile extends StatelessWidget {
   final Map verse;
-  const VerseTile(this.verse, {super.key});
+  final TextStyle style;
+  const VerseTile(this.verse, {super.key, required this.style});
 
   Future<void> _play(BuildContext context, String path, String base) async {
     try {
@@ -44,6 +45,7 @@ class VerseTile extends StatelessWidget {
               for (var k = 0; k < words.length; k++)
                 WordText(
                   words[k],
+                  style: style,
                   onTap: k < audio.length && audio[k]['audio_url'] != null
                       ? () => _play(context, audio[k]['audio_url'], wordsBase)
                       : null,

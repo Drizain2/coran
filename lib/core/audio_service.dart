@@ -10,8 +10,8 @@ class AudioService {
   String full(String path, String base) => path.startsWith('http')
       ? path
       : path.startsWith('//')
-          ? 'https:$path'
-          : '$base$path';
+      ? 'https:$path'
+      : '$base$path';
 
   Future<void> cache(String path, String base) =>
       download(full(path, base), path);
