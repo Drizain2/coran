@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -212,9 +212,9 @@ class _LessonPageState extends State<LessonPage> {
                       backgroundColor: picked == null
                           ? null
                           : o == it.r
-                              ? Colors.green.withOpacity(.3)
+                              ? Colors.green.withValues(alpha: .3)
                               : o == picked
-                                  ? Colors.red.withOpacity(.3)
+                                  ? Colors.red.withValues(alpha: .3)
                                   : null),
                   onPressed: () {
                     if (picked != null) return;
